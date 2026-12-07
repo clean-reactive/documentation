@@ -1,11 +1,11 @@
 # Introduction
 
-This guide is the gentle way in. It explains what Clean Reactive Architecture
-is for, names its units in plain words, and walks through the smallest sample,
-[a counter](https://github.com/clean-reactive/sample-react-one-file), unit by
-unit. The guide then changes the counter twice - extracting a gateway from
-repeated code and adding an entity for a new requirement - to show how a
-feature evolves without being rewritten.
+This guide is the gentle way in. It explains what Clean Reactive Architecture is
+for, names its units in plain words, and walks through the smallest sample, [a
+counter](https://github.com/clean-reactive/sample-react-one-file). The guide
+then changes the counter twice - extracting a gateway from repeated code and
+adding an entity for a new requirement - to show how a feature evolves without
+being rewritten.
 
 You only need to have built a component in a reactive framework before - React,
 Angular, Vue, Flutter, SwiftUI or similar. The examples use React, but nothing
@@ -16,10 +16,7 @@ in the architecture depends on it.
 A component in a reactive application usually does many things at once. It
 fetches data, holds state, applies rules, formats values for display, handles
 clicks and renders the result. While the feature is small, this is fine. As it
-grows, the responsibilities start to interfere: a formatting change breaks a
-rule, a rule is duplicated in three event handlers, a renamed field in the API
-response breaks the rendering code, a wrong value on screen is difficult to
-trace, and it is unclear where a side effect belongs.
+grows, the responsibilities start to interfere.
 
 Splitting the component should help, but nothing says where one responsibility
 ends and the next begins. Every change starts with the same question - which of
@@ -37,8 +34,8 @@ Each unit owns one responsibility.
 | Unit                  | Responsible for                                                  | In the counter                         |
 | --------------------- | ---------------------------------------------------------------- | -------------------------------------- |
 | `user interface`      | showing static and interactive things to the user                | the JSX with the value and two buttons |
-| `presenter`           | deciding what to show                                            | `countStatus` - "Positive", "Zero"     |
-| `controller`          | catching what the user did                                       | `onIncrementButtonClick`               |
+| `presenter`           | prepares data to show in the `user interface`                    | `countStatus` - "Positive", "Zero"     |
+| `controller`          | catching what the user                                           | `onIncrementButtonClick`               |
 | `use case interactor` | doing what the user asked for                                    | ask the gateway, then update `count`   |
 | `entities`            | keeping what is true, and keeping it right                       | `count`                                |
 | `gateway`             | translating to and from the outside world                        | the in-memory and `fetch` branches     |
@@ -46,10 +43,10 @@ Each unit owns one responsibility.
 
 Two more words the architecture introduces:
 
-- An **interface** marked with `<I>` - a contract. `presenter<I>`, `controller<I>` and
-  `gateway<I>` are declared by the unit that *uses* them, not by the unit that
-  implements them. An interface does not have to be a language `interface`; a
-  type of a value is enough.
+- An **interface** marked with `<I>` - a contract. `presenter<I>`,
+  `controller<I>` and `gateway<I>` are declared by the unit that *uses* them,
+  not by the unit that implements them. An interface does not have to be a
+  language `interface`; a type of a value is enough.
 - A **boundary** is a line data crosses only as primitive data types or data
   structures - for example DTOs or plain objects.
 
@@ -201,10 +198,10 @@ const onIncrementButtonClick = async (): Promise<void> => {
 ```
 
 The `controller` receives the click and delegates it to the `use case`. The
-`use case` asks a `gateway` for the new value and writes it into the entity. The `gateway interface` is just the
-type of `newCount` - the use case needs "a number back", and both gateways
-provide it. The final `setCount` is a *transaction*: it moves the entity from
-one valid state to another.
+`use case` asks a `gateway` for the new value and writes it into the entity. The
+`gateway interface` is just the type of `newCount` - the use case needs "a
+number back", and both gateways provide it. The final `setCount` is a
+*transaction*: it moves the entity from one valid state to another.
 
 `onDecrementButtonClick` has the same shape. A third controller handler,
 `onAppMount`, only reads the count: the `user interface` runs it once, from a
@@ -380,14 +377,14 @@ the other.
 The counter could now be split into `useCounterPresenter`,
 `useCounterController`, `counterGateway.ts` and so on. Do it when a unit is
 reused, becomes hard to read inline, or needs its own tests - not for symmetry.
-A partially decomposed feature is not unfinished; it is where most features
-spend most of their life.
+*A partially decomposed feature is not unfinished; it is where most features
+spend most of their life*.
 
 ## Composition, briefly
 
-`App` is a *component composition root*: it assembles its units, including `user
-interface` unit, and wires them together. Every component does the same for
-itself, and `main` is the *bootstrap composition root* that starts the
+`App` is a *component composition root*: it assembles its units, including
+`user interface` unit, and wires them together. Every component does the same
+for itself, and `main` is the *bootstrap composition root* that starts the
 application.
 
 ```text
@@ -400,8 +397,8 @@ is the composition root of its own units.
 
 A unit usually lives with the composition that owns it. When state must outlive
 a component - for example, shared by two screens - lift it to a composition
-root higher up. See *Where is a composition root?* in the [architecture
-Q&A](architecture.md#qa).
+root higher up. See *Where is a composition root?* in the
+[architecture Q&A](architecture.md#qa).
 
 ## Building your own feature
 
