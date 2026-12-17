@@ -35,7 +35,7 @@ Each unit owns one responsibility.
 | --------------------- | ---------------------------------------------------------------- | -------------------------------------- |
 | `user interface`      | showing static and interactive things to the user                | the JSX with the value and two buttons |
 | `presenter`           | prepares data to show in the `user interface`                    | `countStatus` - "Positive", "Zero"     |
-| `controller`          | catching what the user                                           | `onIncrementButtonClick`               |
+| `controller`          | catching what the user does                                      | `onIncrementButtonClick`               |
 | `use case interactor` | doing what the user asked for                                    | ask the gateway, then update `count`   |
 | `entities`            | keeping what is true, and keeping it right                       | `count`                                |
 | `gateway`             | translating to and from the outside world                        | the in-memory and `fetch` branches     |
@@ -453,7 +453,8 @@ The details are in the [Development Methodology](methodology.md#outside-in-devel
 1. The [one-file React sample](https://github.com/clean-reactive/sample-react-one-file) -
    run it and match every region to the diagram.
 2. The [React](https://github.com/clean-reactive/sample-react),
-   [Angular](https://github.com/clean-reactive/sample-angular) and
+   [Angular](https://github.com/clean-reactive/sample-angular),
+   [Vue](https://github.com/clean-reactive/sample-vue) and
    [Flutter](https://github.com/clean-reactive/sample-flutter) samples - the
    same architecture, partially decomposed, with a repository, selectors and
    tests.

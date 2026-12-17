@@ -1241,7 +1241,7 @@ Common drivers:
 - a *test harness* drives the core through controllers and observes state to
   assert against it;
 - a *notification or deep link* drives the core when an external event
-  arrives;
+  arrives.
 
 Let's consider a WebSocket. Incoming messages drive the core: a listener
 receives them and feeds them in through a controller, exactly as a user
