@@ -33,6 +33,11 @@ remain inlined in the component that uses them, because [continuous
 refactoring](./docs/methodology.md#continuous-refactoring) extracts a unit only
 when it earns it.
 
+## Agent skills
+
+- [Skills](https://github.com/clean-reactive/skills) - teach coding agents the
+  architecture and how to review code against it.
+
 ## License
 
 Original documentation, code examples and diagrams in this repository are
